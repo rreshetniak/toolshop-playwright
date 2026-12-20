@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  checks:
+    name: Code checks and API tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -19,9 +20,49 @@ jobs:
       USER_PASSWORD1: ${{ secrets.USER_PASSWORD1 }}
     steps:
       - name: Clone the project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download and install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Type check
+        run: npm run typecheck
+      - name: Run API tests
+        run: npm run test:api
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-report
+          path: playwright-report/
+          retention-days: 14
+
+  e2e:
+    name: UI tests (non-blocking)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # UI tests on the public demo site can be blocked by Cloudflare bot protection
+    # on CI runners, so a failure here does not fail the workflow.
+    continue-on-error: true
+    env:
+      CI: true
+      BASE_URL: ${{ vars.BASE_URL }}
+      BASE_API_URL: ${{ vars.BASE_API_URL }}
+      USER_EMAIL1: ${{ secrets.USER_EMAIL1 }}
+      USER_PASSWORD1: ${{ secrets.USER_PASSWORD1 }}
+    steps:
+      - name: Clone the project
+        uses: actions/checkout@v7
+      - name: Download and install Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
@@ -29,18 +70,12 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Lint
-        run: npm run lint
-      - name: Check formatting
-        run: npm run format:check
-      - name: Type check
-        run: npm run typecheck
-      - name: Run tests
-        run: npm test
+      - name: Run UI tests
+        run: npm run test:e2e
       - name: Upload HTML report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: e2e-report
           path: playwright-report/
           retention-days: 14
