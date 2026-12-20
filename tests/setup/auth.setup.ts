@@ -1,4 +1,4 @@
-import { test as setup } from '../../src/fixtures';
+import { test as setup, expect } from '../../src/fixtures';
 import { env } from '../../src/config/env';
 import { CUSTOMER_STATE } from '../../src/config/auth';
 
@@ -7,6 +7,6 @@ import { CUSTOMER_STATE } from '../../src/config/auth';
 setup('log in as customer', async ({ page, loginPage }) => {
   await loginPage.open();
   await loginPage.login(env.USER_EMAIL1, env.USER_PASSWORD1);
-  await page.waitForURL('**/account');
+  await expect(page).toHaveURL(/\/account$/);
   await page.context().storageState({ path: CUSTOMER_STATE });
 });

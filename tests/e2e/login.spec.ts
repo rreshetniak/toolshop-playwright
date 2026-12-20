@@ -9,13 +9,17 @@ test.describe('Login', () => {
     await loginPage.open();
   });
 
-  test('customer can log in with valid credentials', { tag: '@smoke' }, async ({ page, loginPage, accountPage }) => {
-    await loginPage.login(env.USER_EMAIL1, env.USER_PASSWORD1);
+  test(
+    'customer can log in with valid credentials',
+    { tag: '@smoke' },
+    async ({ page, loginPage, accountPage }) => {
+      await loginPage.login(env.USER_EMAIL1, env.USER_PASSWORD1);
 
-    await expect(page).toHaveURL(/\/account$/);
-    await expect(accountPage.title).toHaveText('My account');
-    await expect(accountPage.header.userMenu).toBeVisible();
-  });
+      await expect(page).toHaveURL(/\/account$/);
+      await expect(accountPage.title).toHaveText('My account');
+      await expect(accountPage.header.userMenu).toBeVisible();
+    },
+  );
 
   test('newly registered user can log in', async ({ page, loginPage, newUser }) => {
     await loginPage.login(newUser.email, newUser.password);

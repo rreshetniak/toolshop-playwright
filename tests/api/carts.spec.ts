@@ -10,15 +10,19 @@ test.describe('Carts API', () => {
     expect(body.cart_items).toHaveLength(0);
   });
 
-  test('adding a product puts it into the cart', { tag: '@smoke' }, async ({ cartsApi, productsApi, cart }) => {
-    const product = await productsApi.firstProduct();
+  test(
+    'adding a product puts it into the cart',
+    { tag: '@smoke' },
+    async ({ cartsApi, productsApi, cart }) => {
+      const product = await productsApi.firstProduct();
 
-    const addResponse = await cartsApi.addItem(cart.id, product.id, 2);
-    expect(addResponse.ok()).toBe(true);
+      const addResponse = await cartsApi.addItem(cart.id, product.id, 2);
+      expect(addResponse.ok()).toBe(true);
 
-    const body = CartSchema.parse(await (await cartsApi.get(cart.id)).json());
-    expect(body.cart_items).toContainEqual(
-      expect.objectContaining({ product_id: product.id, quantity: 2 }),
-    );
-  });
+      const body = CartSchema.parse(await (await cartsApi.get(cart.id)).json());
+      expect(body.cart_items).toContainEqual(
+        expect.objectContaining({ product_id: product.id, quantity: 2 }),
+      );
+    },
+  );
 });

@@ -6,21 +6,25 @@ import { buildAddress } from '../../src/data/factories/address.factory';
 test.use({ storageState: CUSTOMER_STATE });
 
 test.describe('Checkout', () => {
-  test('logged-in customer can pay for an order', { tag: '@smoke' }, async ({ homePage, productPage, checkoutPage }) => {
-    await homePage.open();
-    await homePage.productCard('Combination Pliers').open();
-    await productPage.addToCart();
-    await expect(productPage.header.cartQuantity).toHaveText('1');
+  test(
+    'logged-in customer can pay for an order',
+    { tag: '@smoke' },
+    async ({ homePage, productPage, checkoutPage }) => {
+      await homePage.open();
+      await homePage.productCard('Combination Pliers').open();
+      await productPage.addToCart();
+      await expect(productPage.header.cartQuantity).toHaveText('1');
 
-    await productPage.header.cartLink.click();
-    await expect(checkoutPage.productTitles).toHaveCount(1);
+      await productPage.header.cartLink.click();
+      await expect(checkoutPage.productTitles).toHaveCount(1);
 
-    await checkoutPage.proceedToSignIn();
-    await checkoutPage.proceedToAddress();
-    await checkoutPage.fillBillingAddress(buildAddress());
-    await checkoutPage.proceedToPayment();
-    await checkoutPage.payWith('cash-on-delivery');
+      await checkoutPage.proceedToSignIn();
+      await checkoutPage.proceedToAddress();
+      await checkoutPage.fillBillingAddress(buildAddress());
+      await checkoutPage.proceedToPayment();
+      await checkoutPage.payWith('cash-on-delivery');
 
-    await expect(checkoutPage.paymentSuccessMessage).toContainText('Payment was successful');
-  });
+      await expect(checkoutPage.paymentSuccessMessage).toContainText('Payment was successful');
+    },
+  );
 });

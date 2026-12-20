@@ -47,7 +47,9 @@ test.describe('Product search, sorting and filtering', () => {
   test('sorts products by price low to high', async ({ homePage }) => {
     await homePage.sortBy('price,asc');
 
-    await expect.poll(async () => isSortedAsc(await homePage.getProductPrices(), byNumber)).toBe(true);
+    await expect
+      .poll(async () => isSortedAsc(await homePage.getProductPrices(), byNumber))
+      .toBe(true);
   });
 
   test('sorts products by price high to low', async ({ homePage }) => {

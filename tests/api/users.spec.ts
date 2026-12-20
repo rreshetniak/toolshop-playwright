@@ -13,7 +13,10 @@ test.describe('Users API', () => {
     expect(created.email).toBe(user.email);
   });
 
-  test('rejects registration with an email that is already taken', async ({ usersApi, newUser }) => {
+  test('rejects registration with an email that is already taken', async ({
+    usersApi,
+    newUser,
+  }) => {
     const duplicate = buildUser({ email: newUser.email });
 
     const response = await usersApi.register(duplicate);

@@ -20,10 +20,7 @@ export function buildUser(overrides: Partial<User> = {}): User {
     // Toolshop rejects weak and publicly leaked passwords, so it is random every time
     password: `${faker.string.alphanumeric(12)}Aa1!`,
     phone: faker.string.numeric(10),
-    dob: faker.date
-      .birthdate({ min: 18, max: 65, mode: 'age' })
-      .toISOString()
-      .slice(0, 10),
+    dob: faker.date.birthdate({ min: 18, max: 65, mode: 'age' }).toISOString().slice(0, 10),
     address: buildAddress(),
     ...overrides,
   };
