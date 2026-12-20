@@ -86,12 +86,12 @@ API calls are also used to prepare test data for UI tests, so that UI tests only
 
 ## Risks
 
-| Risk                                                          | Mitigation                                                            |
-| ------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Shared public environment: data can be changed by other users | Tests create their own unique data and do not rely on existing state  |
-| Bot protection on the public site may block automated runs    | Option to run against a local Docker instance of Toolshop             |
-| Site may be temporarily unavailable                           | Retries in CI; failures are analysed before being reported as defects |
-| UI changes break tests                                        | Locators are kept in page objects, so a change is fixed in one place  |
+| Risk                                                          | Mitigation                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared public environment: data can be changed by other users | Tests create their own unique data and do not rely on existing state                                                                                                                                                                                                    |
+| Bot protection on the public site may block automated runs    | In CI, code checks and API tests are blocking, while UI tests run in a separate non-blocking job, because Cloudflare can block CI runners. The full suite, UI tests included, runs locally. Running against a local Docker instance of Toolshop is a possible next step |
+| Site may be temporarily unavailable                           | Retries in CI; failures are analysed before being reported as defects                                                                                                                                                                                                   |
+| UI changes break tests                                        | Locators are kept in page objects, so a change is fixed in one place                                                                                                                                                                                                    |
 
 ## Entry and exit criteria
 

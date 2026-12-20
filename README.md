@@ -59,6 +59,17 @@ Fill in `.env`. Toolshop provides public demo accounts, see the [Toolshop docume
 | `npm run format`     | Prettier                       |
 | `npm run typecheck`  | TypeScript check               |
 
+### Continuous integration
+
+The GitHub Actions workflow has two jobs:
+
+- **`checks`** (blocking): lint, formatting check, type check and API tests. This job decides whether the build is green.
+- **`e2e`** (non-blocking): UI tests in Chromium. It runs after `checks` passes.
+
+UI tests are non-blocking because the public demo site uses Cloudflare bot protection, which sometimes blocks CI runners with a "Verify you are human" page. API tests are not affected. The framework does not try to bypass this protection. The full suite, UI tests included, runs locally with `npm test`.
+
+Both jobs upload their HTML report as an artifact (`api-report`, `e2e-report`).
+
 ## Design decisions
 
 - **Page Object Model with components.** Locators and user actions live in page classes; repeated blocks such as the product card are separate components. Tests contain only the scenario and assertions.
